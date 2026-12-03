@@ -120,7 +120,15 @@ export function SrtPart()
                 }}
               >
                 <span>{isActive ? '▶ Playing' : `#${sentense.index}`}</span>
-                <span>{sentense.start_time_str} → {sentense.end_time_str}</span>
+                <span
+                  onClick={(e) =>
+                  {
+                    e.stopPropagation()
+                    on_toggle_sentence(sentense)
+                  }}
+                >
+                  {sentense.start_time_str} → {sentense.end_time_str}
+                </span>
               </div>
 
               <div style={{ fontSize: '1rem', lineHeight: '1.4', fontWeight: isActive ? 'bold' : 'normal' }}>
@@ -176,5 +184,15 @@ function on_toggle_word(word: string)
 {
   const current = app.data.value.word_stat[word]
   const new_stat = { ...app.data.value.word_stat, [word]: !current }
+  app.data.value = { ...app.data.value, word_stat: new_stat }
+}
+
+function on_toggle_sentence(sentense: Sentense)
+{
+  const new_stat = { ...app.data.value.word_stat }
+  for (const word of sentense.words)
+  {
+    new_stat[word] = true
+  }
   app.data.value = { ...app.data.value, word_stat: new_stat }
 }
