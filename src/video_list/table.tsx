@@ -1,6 +1,5 @@
 import { computed } from '@preact/signals'
 import * as app from '../appv'
-import * as srt_edit from '../srt_editer/value'
 import * as util from '../util'
 import { type VideoInfo } from '../util'
 import * as video_player from '../video_player/value'
@@ -61,7 +60,6 @@ export function TablePart()
                 {video.srt
                   ? (
                     <span style={{ display: 'flex', gap: '10px' }}>
-                      <a href='#' onClick={() => on_click_srt_edit(video)}>Edit</a>
                       <a href='#' onClick={() => on_click_srt_delete(video)}>Delete</a>
                     </span>
                   )
@@ -107,12 +105,6 @@ function on_click_pass(video: VideoInfo, pass: boolean)
   video.pass = pass ? 1 : undefined
   video.update_time = Date.now()
   app.data.value = { ...app.data.value }
-}
-
-function on_click_srt_edit(video: VideoInfo)
-{
-  srt_edit.edit_data.value = video
-  app.show_page.value = 'srt_editer'
 }
 
 function on_click_srt_delete(video: VideoInfo)
