@@ -12,7 +12,7 @@ const table_data = computed(() =>
   {
     if (a.pass) return 1
     if (b.pass) return -1
-    return b.update_time - a.update_time
+    return b.sentense_list.length - a.sentense_list.length
   })
   const current_page = video_list.current_page.value
   const start_index = (current_page - 1) * video_list.page_size.value
