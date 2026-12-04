@@ -8,12 +8,21 @@ import * as video_list from './value'
 
 const table_data = computed(() =>
 {
-  const sorted_videos = [...app.data.value.videos].sort((a, b) =>
-  {
-    if (a.pass) return 1
-    if (b.pass) return -1
-    return b.sentense_list.length - a.sentense_list.length
-  })
+  const word_stat = app.data.value.word_stat
+  const sorted_videos = [...app.data.value.videos]
+    .map(v =>
+    {
+      const unfamiliar_words_count = new Set(
+        v.sentense_list.flatMap(sentense => sentense.words).filter(word => !word_stat[word]),
+      ).size
+      return { ...v, unfamiliar_words_count }
+    })
+    .sort((a, b) =>
+    {
+      if (a.pass) return 1
+      if (b.pass) return -1
+      return b.unfamiliar_words_count - a.unfamiliar_words_count
+    })
   const current_page = video_list.current_page.value
   const start_index = (current_page - 1) * video_list.page_size.value
   const end_index = Math.min(start_index + video_list.page_size.value, sorted_videos.length)
@@ -24,8 +33,6 @@ const table_data = computed(() =>
 
 export function TablePart()
 {
-  const word_stat = app.data.value.word_stat
-
   return (
     <div className='table-scroll'>
       <table>
@@ -72,7 +79,7 @@ export function TablePart()
                 />
               </td>
               <td>
-                {video.srt ? count_unfamiliar_words(video, word_stat) : '-'}
+                {video.unfamiliar_words_count}
               </td>
               {!util.is_mobile
                 && (
@@ -100,14 +107,6 @@ function on_click_pass(video: VideoInfo, pass: boolean)
   video.pass = pass ? 1 : undefined
   video.update_time = Date.now()
   app.data.value = { ...app.data.value }
-}
-
-function count_unfamiliar_words(video: VideoInfo, word_stat: Record<string, boolean>): number
-{
-  const unfamiliar_words_array = video.sentense_list.flatMap(sentense => sentense.words).filter(word =>
-    !word_stat[word]
-  )
-  return new Set(unfamiliar_words_array).size
 }
 
 function on_click_srt_edit(video: VideoInfo)
