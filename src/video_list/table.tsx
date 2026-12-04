@@ -111,6 +111,7 @@ function on_click_srt_delete(video: VideoInfo)
 {
   video.srt = ''
   video.sentense_list = []
+  app.data.value.videos = app.data.value.videos.map(it => it.video_id === video.video_id ? video : it)
   app.data.value = { ...app.data.value }
 }
 
