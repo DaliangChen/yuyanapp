@@ -16,6 +16,6 @@ export const save_data = () =>
   localforage.setItem(STORAGE_KEY, data.value)
 }
 
-export const show_page = signal<'video_list' | 'video_player' | 'vocabulary' | 'srt_editer'>('video_list')
+export const show_page = signal<'video_list' | 'video_player' | 'vocabulary'>('video_list')
 
 export const err_info = signal<string | null>(null)
