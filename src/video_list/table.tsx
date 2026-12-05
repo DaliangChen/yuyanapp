@@ -16,12 +16,7 @@ const table_data = computed(() =>
       ).size
       return { ...v, unfamiliar_words_count }
     })
-    .sort((a, b) =>
-    {
-      if (a.pass) return 1
-      if (b.pass) return -1
-      return b.unfamiliar_words_count - a.unfamiliar_words_count
-    })
+    .sort((a, b) => b.unfamiliar_words_count - a.unfamiliar_words_count)
   const current_page = video_list.current_page.value
   const start_index = (current_page - 1) * video_list.page_size.value
   const end_index = Math.min(start_index + video_list.page_size.value, sorted_videos.length)
@@ -39,7 +34,7 @@ export function TablePart()
           <tr>
             <th scope='col' className='video-id-col'>Video Id</th>
             <th scope='col' style={{ width: '1%', whiteSpace: 'nowrap' }}>Srt</th>
-            <th scope='col' style={{ width: '1%', whiteSpace: 'nowrap' }}>Pass</th>
+            <th scope='col' style={{ width: '1%', whiteSpace: 'nowrap' }}>Count</th>
             <th scope='col' style={{ width: '1%', whiteSpace: 'nowrap' }}>New Words</th>
             {!util.is_mobile
               && (
@@ -70,11 +65,7 @@ export function TablePart()
                   )}
               </td>
               <td>
-                <input
-                  type='checkbox'
-                  checked={!!video.pass}
-                  onChange={(e) => on_click_pass(video, !!e.currentTarget.checked)}
-                />
+                {video.play_count ?? 0}
               </td>
               <td>
                 {video.unfamiliar_words_count}
@@ -98,13 +89,6 @@ export function TablePart()
       </table>
     </div>
   )
-}
-
-function on_click_pass(video: VideoInfo, pass: boolean)
-{
-  video.pass = pass ? 1 : undefined
-  video.update_time = Date.now()
-  app.data.value = { ...app.data.value }
 }
 
 function on_click_srt_delete(video: VideoInfo)
@@ -141,6 +125,9 @@ function on_click_delete(video_id: string)
 
 function on_click_play(video: VideoInfo)
 {
+  video.play_count = (video.play_count ?? 0) + 1
   video_player.video_info.value = video
   app.show_page.value = 'video_player'
+  app.data.value.videos = app.data.value.videos.map(it => it.video_id === video.video_id ? video : it)
+  app.data.value = { ...app.data.value }
 }

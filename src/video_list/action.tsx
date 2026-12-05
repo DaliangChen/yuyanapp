@@ -37,7 +37,6 @@ async function on_click_paste_video_list()
         video_id,
         srt: '',
         note,
-        update_time: Date.now(),
         sentense_list: [],
       }
     })

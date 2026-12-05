@@ -43,11 +43,8 @@ export type VideoInfo = //
     /** 备注 */
     note: string
 
-    /** 是否已通过 */
-    pass?: 1
-
-    /** 更新时间 */
-    update_time: number
+    /** 播放次数 */
+    play_count?: number
   }
 
 export type AppData = //

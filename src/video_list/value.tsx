@@ -52,6 +52,5 @@ export async function add_srt_by_handle(handle: FileSystemFileHandle, video: Vid
   })
 
   video.srt = srt_text
-  video.update_time = Date.now()
   app.data.value = { ...app.data.value }
 }
