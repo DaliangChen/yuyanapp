@@ -1,3 +1,4 @@
+import * as app from '../appv'
 import * as vocabulary from './value'
 
 export function ActionPart()
@@ -14,12 +15,16 @@ export function ActionPart()
       </div>
 
       <div role='group' className='vocab-filter-group'>
+        <button className='outline' onClick={on_click_clear}>
+          Clear
+        </button>
         <button
           className={vocabulary.filter.value === 'all' ? '' : 'outline'}
           onClick={() => on_filter('all')}
         >
           All ({vocabulary.total_words.value})
         </button>
+
         <button
           className={vocabulary.filter.value === 'need_review' ? '' : 'outline'}
           onClick={() => on_filter('need_review')}
@@ -35,6 +40,11 @@ export function ActionPart()
       </div>
     </div>
   )
+}
+
+function on_click_clear()
+{
+  app.data.value = { ...app.data.value, word_stat: {} }
 }
 
 function on_search(q: string)

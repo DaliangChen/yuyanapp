@@ -10,6 +10,7 @@ export function ActionPart()
       <div role='group' className='video-list-action-group'>
         <button className='outline' onClick={on_click_import}>Import</button>
         <button className='outline' onClick={on_click_export}>Export</button>
+        <button className='outline' onClick={on_click_delete_list}>Delete List</button>
         {!is_mobile
           && (
             <>
@@ -46,6 +47,11 @@ async function on_click_paste_video_list()
     videos: [...app.data.value.videos, ...push_list],
     word_stat: app.data.value.word_stat,
   }
+}
+
+async function on_click_delete_list()
+{
+  app.data.value = { ...app.data.value, videos: [] }
 }
 
 async function on_click_add_srt()
