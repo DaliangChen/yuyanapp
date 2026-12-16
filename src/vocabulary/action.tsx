@@ -44,7 +44,13 @@ export function ActionPart()
 
 function on_click_clear()
 {
-  app.data.value = { ...app.data.value, word_stat: {} }
+  const word_stat = app.data.value.word_stat
+  Object.entries(word_stat).forEach(([word]) =>
+  {
+    word_stat[word] = false
+  })
+
+  app.data.value = { ...app.data.value, word_stat }
 }
 
 function on_search(q: string)
