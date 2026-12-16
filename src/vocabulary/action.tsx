@@ -45,11 +45,10 @@ export function ActionPart()
 function on_click_clear()
 {
   const word_stat = app.data.value.word_stat
-  Object.entries(word_stat).forEach(([word]) =>
+  Object.keys(word_stat).forEach(word =>
   {
     word_stat[word] = false
   })
-
   app.data.value = { ...app.data.value, word_stat }
 }
 
