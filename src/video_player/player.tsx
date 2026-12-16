@@ -42,6 +42,9 @@ function useInit()
         rel: 0,
         playsinline: 1,
         iv_load_policy: 3,
+        cc_load_policy: 1, // 默认强制开启字幕
+        cc_lang_pref: 'zh-Hans', // 优先加载简体中文（部分带有多语言/自动翻译支持的视频会直接生效）
+        hl: 'zh-CN', // 界面语言设为简体中文
         ...(util.is_mobile ? { controls: 0, fs: 0, disablekb: 1 } : {}),
       },
     })
