@@ -16,7 +16,7 @@ const table_data = computed(() =>
       ).size
       return { ...v, unfamiliar_words_count }
     })
-    .sort((a, b) => (b.play_count ?? 0) - (a.play_count ?? 0))
+    .sort((a, b) => (a.play_count ?? 0) - (b.play_count ?? 0))
   const current_page = video_list.current_page.value
   const start_index = (current_page - 1) * video_list.page_size.value
   const end_index = Math.min(start_index + video_list.page_size.value, sorted_videos.length)
