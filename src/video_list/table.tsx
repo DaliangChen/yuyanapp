@@ -7,7 +7,15 @@ import * as video_list from './value'
 
 const table_data = computed(() =>
 {
+  const word_stat = app.data.value.word_stat
   const sorted_videos = [...app.data.value.videos]
+    .map(v =>
+    {
+      const unfamiliar_words_count = new Set(
+        v.sentense_list.flatMap(sentense => sentense.words).filter(word => !word_stat[word]),
+      ).size
+      return { ...v, unfamiliar_words_count }
+    })
     .sort((a, b) => (b.play_count ?? 0) - (a.play_count ?? 0))
   const current_page = video_list.current_page.value
   const start_index = (current_page - 1) * video_list.page_size.value
